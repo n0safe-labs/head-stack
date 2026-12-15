@@ -24,32 +24,36 @@ Base packages: `@head-stack/api-contracts`, `@head-stack/auth`, `@head-stack/dat
 
 ## Create a new product
 
-Run from the N0SAFE-LABS workspace (`/Users/mathis/projects/workspace`) unless noted.
+Run from the N0SAFE-LABS workspace (`/Users/mathis/projects/workspace`). Head Stack is the workspace default product template.
 
 ```sh
-# 1. Create the product repo from the template
-gh repo create <org>/<product> --template N0SAFE-LABS/head-stack --private   # or --public
+# Default: one command creates the repo from the template, clones it,
+# runs init:product and installs dependencies. Add --local to link org packages.
+bun run new:product <name> --title "Product Title"
+bun run new:product --dry-run <name> --title "Product Title"   # preview only
 
-# 2. Clone into the workspace product tree
-git clone git@github.com:<org>/<product>.git products/<category>/<product>
-cd products/<category>/<product>
-
-# 3. Rebrand the base into the product
-bun run init:product <name> --title "Product Title"
-
-# 4. Add the workspace catalog entry (products/<name>.json in the catalog repo),
-#    then from the workspace root link local org packages and install
-cd /Users/mathis/projects/workspace
-bun run ws link on <name>
-cd products/<category>/<name>
-bun install
-
-# 5. Configure and validate
+# Then add the catalog entry (products/<name>.json in N0SAFE-LABS/catalog PR),
+# configure and validate:
+cd products/internal/<name>
 cp .env.example .env
 bun run db:up
 bun run db:migrate
 bun run check:base
 bun run check
+```
+
+See workspace [`docs/NEW-PRODUCT.md`](../../../docs/NEW-PRODUCT.md) for options (`--category`, `--public`, `--local`, `--no-install`) and troubleshooting.
+
+Manual fallback (without the workspace helper):
+
+```sh
+gh repo create <org>/<product> --template N0SAFE-LABS/head-stack --private   # or --public
+git clone git@github.com:<org>/<product>.git /Users/mathis/projects/workspace/products/<category>/<product>
+cd /Users/mathis/projects/workspace/products/<category>/<product>
+bun run init:product <name> --title "Product Title"
+cd /Users/mathis/projects/workspace
+bun run ws link on <name>   # optional: local org packages
+bun run product <name> install
 ```
 
 `bun run init:product <product-name> [--title "Product Title"] [--scope @scope] [--dry-run]` is documented in [`docs/guides/create-product.md`](docs/guides/create-product.md). It rewrites text files (README, AGENTS, root configs, apps, packages, tooling, infra, `.github`, `.env.example`) with the product name/scope and skips `docs/**`, `.opencode/**`, `scripts/init-product.ts`, `scripts/check-base.ts`, `bun.lock` and dependency folders. Upstream references (`N0SAFE-LABS/head-stack`, `N0SAFE-LABS/headstack`, `head-stack.git`) are protected and remain links back to the base.

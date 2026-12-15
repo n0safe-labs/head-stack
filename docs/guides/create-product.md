@@ -27,35 +27,36 @@ Related docs:
 
 ## Command summary
 
-| Step | Command | Expected result |
-| --- | --- | --- |
-| 1. Create repo | `gh repo create <org>/<product> --template N0SAFE-LABS/head-stack --private` | New GitHub repo from base template. Use `--public` if required. |
-| 2. Clone into workspace | `gh repo clone <org>/<product> /Users/mathis/projects/workspace/products/<category>/<name>` | Repo at `products/<category>/<name>`. |
-| 3. Catalog entry | Follow workspace docs / catalog mechanism | Product listed in workspace catalog. |
-| 4. Init product (dry run) | `bun run init:product <name> --title "Product Title" --scope @<scope> --dry-run` | Prints files that would change. No writes. |
-| 5. Init product | `bun run init:product <name> --title "Product Title" --scope @<scope>` | Base renamed to product. |
-| 6. Link org packages | `cd /Users/mathis/projects/workspace && bun run ws link on <name>` | Local `@n0safe-labs/*` packages mirrored into product `vendor/`. |
-| 7. Install | `bun install` | `bun.lock` resolved, workspace links installed. |
-| 8. Env | `cp .env.example .env` + `openssl rand -base64 32` | `.env` with real `BETTER_AUTH_SECRET`. |
-| 9. Database | `bun run db:up && bun run db:migrate` | Postgres 17 up on `5432`; baseline migration applied. |
-| 10. Dev | `bun run dev` | API on `:3001`, web on `:3100`. |
-| 11. Mobile | `bun run dev:mobile` | Expo dev server for `apps/mobile`. |
-| 12. Verify | `bun run check:base && bun run check && bun run build` | All gates pass. |
+Default path (run from `/Users/mathis/projects/workspace`): `bun run new:product <name> --title "Product Title"` (add `--local` to link local org packages, `--dry-run` to preview). It creates the GitHub repo from the template, clones it to `products/<category>/<name>`, runs `init:product` and installs dependencies.
 
-## 1. Create repo from template
+| Step | Default | Manual fallback / details |
+| --- | --- | --- |
+| 1. Preview | `bun run new:product --dry-run <name> --title "Product Title"` | Prints repo, clone, init, install commands; no side effects. |
+| 2. Create + clone + init + install | `bun run new:product <name> --title "Product Title"` | Options: `--category internal`, `--public`, `--local`, `--no-install`. |
+| 3. Catalog entry | Add `products/<name>.json` in `N0SAFE-LABS/catalog` PR (snippet printed by command) | Follow workspace docs / catalog mechanism. |
+| 4. Env | `cp .env.example .env` + `openssl rand -base64 32` | `.env` with real `BETTER_AUTH_SECRET`. |
+| 5. Database | `bun run db:up && bun run db:migrate` | Postgres 17 up on `5432`; baseline migration applied. |
+| 6. Dev | `bun run dev` | API on `:3001`, web on `:3100`. |
+| 7. Mobile | `bun run dev:mobile` | Expo dev server for `apps/mobile`. |
+| 8. Verify | `bun run check:base && bun run check && bun run build` | All gates pass. |
+
+## 1. Create repo from template (default helper)
 
 ```bash
-gh repo create <org>/<product> --template N0SAFE-LABS/head-stack --private
-# or --public
+cd /Users/mathis/projects/workspace
+bun run new:product <name> --title "Product Title" --dry-run
+bun run new:product <name> --title "Product Title"
 ```
 
-`<product>` is the product repo name (kebab-case, e.g. `my-product`). This is the only repo creation path; don't copy files manually.
+`<name>` is the product repo name (kebab-case, e.g. `my-product`). The helper uses `gh` to create `$ORG/<name>` from the `N0SAFE-LABS/head-stack` template, clones it into `products/<category>/<name>`, runs `init:product` and installs dependencies. It prints the catalog entry and next steps.
 
-## 2. Clone into workspace
+## 2. Manual fallback: create + clone from template
+
+Use this only when the workspace helper is unavailable.
 
 ```bash
-mkdir -p /Users/mathis/projects/workspace/products/<category>
-gh repo clone <org>/<product> /Users/mathis/projects/workspace/products/<category>/<name>
+gh repo create <org>/<product> --template N0SAFE-LABS/head-stack --private --clone=false
+git clone git@github.com:<org>/<product>.git /Users/mathis/projects/workspace/products/<category>/<name>
 cd /Users/mathis/projects/workspace/products/<category>/<name>
 ```
 
@@ -63,7 +64,7 @@ cd /Users/mathis/projects/workspace/products/<category>/<name>
 
 ## 3. Record in workspace catalog
 
-Record product metadata through the workspace's existing catalog mechanism. Check the workspace root docs/scripts first — do not invent a schema or hand-edit generated files. The workspace runner discovers products from this catalog.
+Add `products/<name>.json` to `N0SAFE-LABS/catalog` (PR) using the snippet printed by `new:product` (or the example below). The workspace runner discovers products from this catalog.
 
 ```bash
 cd /Users/mathis/projects/workspace
@@ -72,7 +73,7 @@ bun run product    # lists known products
 
 ## 4. Initialize the product
 
-Always run `--dry-run` first and review the file list.
+Skip when using `bun run new:product` (already done). Manual fallback: always run `--dry-run` first and review the file list.
 
 ```bash
 bun run init:product <name> --title "Product Title" --scope @<scope> --dry-run
