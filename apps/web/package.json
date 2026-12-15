@@ -1,0 +1,48 @@
+{
+    "name": "@head-stack/web",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "next dev -p ${WEB_PORT:-3100}",
+        "build": "next build",
+        "start": "next start -p ${WEB_PORT:-3100}",
+        "type-check": "bun check --no-script",
+        "lint": "bun lint --no-script --type-aware",
+        "lint:fix": "bun lint --no-script --fix --type-aware",
+        "format": "bun fmt .",
+        "format:check": "bun fmt --check .",
+        "test": "bun --bun vitest run",
+        "test:watch": "bun --bun vitest",
+        "clean": "rm -rf .next dist .turbo"
+    },
+    "dependencies": {
+        "@head-stack/api-contracts": "*",
+        "@head-stack/ui": "*",
+        "@orpc/client": "catalog:orpc",
+        "@orpc/contract": "catalog:orpc",
+        "@orpc/openapi": "catalog:orpc",
+        "@orpc/tanstack-query": "catalog:orpc",
+        "@tanstack/react-query": "catalog:tanstack",
+        "clsx": "catalog:styling",
+        "lucide-react": "catalog:ui",
+        "next": "catalog:next",
+        "react": "catalog:react",
+        "react-dom": "catalog:react",
+        "sonner": "catalog:ui",
+        "tailwind-merge": "catalog:styling"
+    },
+    "devDependencies": {
+        "@head-stack/config-eslint": "*",
+        "@n0safe-labs/config-prettier": "^1.0.0",
+        "@n0safe-labs/config-typescript": "^0.1.0",
+        "@tailwindcss/postcss": "catalog:styling",
+        "@types/node": "catalog:build",
+        "@types/react": "catalog:react",
+        "@types/react-dom": "catalog:react",
+        "eslint": "catalog:linting",
+        "tailwindcss": "catalog:styling",
+        "typescript": "catalog:build",
+        "vitest": "catalog:testing"
+    }
+}

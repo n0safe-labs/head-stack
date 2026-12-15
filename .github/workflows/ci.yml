@@ -1,0 +1,40 @@
+name: ci
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+    packages: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    checks:
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@v4
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: canary
+            - name: Install dependencies
+              run: bun install --frozen-lockfile
+              env:
+                  NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN || github.token }}
+            - name: Base contract check
+              run: bun run check:base
+            - name: Lint
+              run: bun run lint
+            - name: Type-check
+              run: bun run type-check
+            - name: Test
+              run: bun run test
+            - name: Format check
+              run: bun run format:check
+            - name: Build
+              run: bun run build

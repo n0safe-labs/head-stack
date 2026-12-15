@@ -1,0 +1,41 @@
+{
+    "name": "@head-stack/ui",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "main": "./src/index.ts",
+    "types": "./src/index.ts",
+    "exports": {
+        ".": "./src/index.ts",
+        "./cn": "./src/cn.ts",
+        "./button": "./src/button.tsx",
+        "./badge": "./src/badge.tsx",
+        "./*": "./src/*.ts"
+    },
+    "scripts": {
+        "type-check": "bun check --no-script",
+        "lint": "bun lint --no-script --type-aware",
+        "lint:fix": "bun lint --no-script --fix --type-aware",
+        "format": "bun fmt .",
+        "format:check": "bun fmt --check .",
+        "test": "bun --bun vitest run",
+        "test:watch": "bun --bun vitest",
+        "clean": "rm -rf dist .turbo"
+    },
+    "peerDependencies": {
+        "clsx": "catalog:styling",
+        "react": "^19.3.0",
+        "tailwind-merge": "catalog:styling"
+    },
+    "devDependencies": {
+        "@n0safe-labs/config-prettier": "^1.0.0",
+        "@n0safe-labs/config-typescript": "^0.1.0",
+        "@types/react": "catalog:react",
+        "@types/react-dom": "catalog:react",
+        "eslint": "catalog:linting",
+        "typescript": "catalog:build",
+        "vitest": "catalog:testing",
+        "@head-stack/config-eslint": "*"
+    },
+    "description": "Shared UI primitives for head-stack apps"
+}

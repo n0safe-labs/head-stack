@@ -1,0 +1,50 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# build / test output
+dist/
+dist.staging-*
+.next/
+out/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+.eslintcache
+
+# local env
+.env
+.env.local
+.env.*.local
+.env.prod
+.env.staging
+.env.dev
+!.env.example
+
+# expo
+.expo/
+.expo-shared/
+apps/mobile/android/
+apps/mobile/ios/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# vendored org packages (created by the workspace `ws link` command)
+vendor/
+
+# local data
+*.db
+*.db-wal
+*.db-shm
+storage/
+
+# OS / editor
+.DS_Store
+.idea
+.vscode
+*.swp

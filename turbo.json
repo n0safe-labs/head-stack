@@ -1,0 +1,96 @@
+{
+    "$schema": "https://turborepo.dev/schema.json",
+    "ui": "tui",
+    "globalDependencies": [
+        "bunfig.toml",
+        ".env",
+        ".env.local"
+    ],
+    "globalPassThroughEnv": [
+        "HOME",
+        "BUN_INSTALL",
+        "TMPDIR",
+        "NODE_OPTIONS",
+        "VITEST_WORKER_ID",
+        "VITEST_POOL_ID",
+        "VITEST_MAX_WORKERS",
+        "VITEST_E2E"
+    ],
+    "globalEnv": [
+        "NODE_ENV",
+        "API_URL",
+        "DATABASE_URL",
+        "BETTER_AUTH_SECRET",
+        "BETTER_AUTH_URL",
+        "WEB_ORIGIN",
+        "EXPO_PUBLIC_API_URL",
+        "TRUSTED_ORIGINS",
+        "NEXT_PUBLIC_APP_URL",
+        "NEXT_PUBLIC_API_URL"
+    ],
+    "tasks": {
+        "dev": {
+            "cache": false,
+            "persistent": true
+        },
+        "build": {
+            "outputs": [
+                "dist/**",
+                ".next/**",
+                "!.next/cache/**",
+                "public/sitemap.xml"
+            ],
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "!dist/**",
+                "!**/dist/**",
+                "!.next/**",
+                "!**/.next/**",
+                "!coverage/**",
+                "!**/.turbo/**"
+            ]
+        },
+        "type-check": {
+            "inputs": [
+                "**/*.ts",
+                "**/*.tsx",
+                "package.json",
+                "tsconfig.json"
+            ]
+        },
+        "lint": {
+            "inputs": [
+                "src/**",
+                "test/**",
+                "*.config.*",
+                "package.json"
+            ]
+        },
+        "lint:fix": {
+            "cache": false,
+            "inputs": [
+                "src/**",
+                "test/**",
+                "*.config.*",
+                "package.json"
+            ]
+        },
+        "test": {
+            "inputs": [
+                "src/**",
+                "test/**",
+                "**/*.test.*",
+                "**/*.spec.*",
+                "*.config.*",
+                "vitest.config.*",
+                "vitest.setup.*",
+                "package.json"
+            ]
+        },
+        "format": {},
+        "format:check": {},
+        "clean": {
+            "cache": false
+        }
+    }
+}

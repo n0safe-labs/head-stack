@@ -1,0 +1,20 @@
+services:
+    postgres:
+        image: postgres:17-alpine
+        container_name: headstack-postgres
+        environment:
+            POSTGRES_USER: headstack
+            POSTGRES_PASSWORD: headstack
+            POSTGRES_DB: headstack
+        ports:
+            - '5432:5432'
+        volumes:
+            - headstack-postgres-data:/var/lib/postgresql/data
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U headstack -d headstack']
+            interval: 5s
+            timeout: 3s
+            retries: 10
+
+volumes:
+    headstack-postgres-data:

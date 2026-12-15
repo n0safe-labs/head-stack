@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+@source '../../../../packages/ui/src';
+
+@theme {
+    --color-paper: #f5f1e8;
+    --color-surface: #fffdf8;
+    --color-ink: #211f1a;
+    --color-muted: #6f685d;
+    --color-line: #e3dccf;
+    --color-coral: #e0563c;
+    --color-coral-soft: #fbe5df;
+    --color-teal: #0f8b83;
+    --color-teal-soft: #dcf2ef;
+    --color-amber: #d98b1f;
+    --color-amber-soft: #fbf0dc;
+    --color-danger: #b83a2e;
+    --color-danger-soft: #f9e2df;
+
+    --font-sans:
+        ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: ui-serif, Georgia, 'Iowan Old Style', serif;
+
+    --radius-card: 16px;
+    --shadow-soft:
+        0 1px 2px rgb(33 31 26 / 0.04), 0 8px 24px rgb(33 31 26 / 0.06);
+    --shadow-lift:
+        0 2px 4px rgb(33 31 26 / 0.06), 0 16px 40px rgb(33 31 26 / 0.12);
+
+    --animate-fade-in: fade-in 160ms ease-out;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@layer base {
+    *,
+    *::before,
+    *::after {
+        border-color: var(--color-line);
+    }
+
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        margin: 0;
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+        background-color: var(--color-coral-soft);
+        color: var(--color-ink);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-coral);
+        outline-offset: 2px;
+    }
+
+    button:not(:disabled),
+    [role='button']:not([aria-disabled='true']) {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    .card {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-line);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .animate-fade-in {
+        animation: var(--animate-fade-in);
+    }
+}
+
+/* Scrollbars */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-muted) 35%, transparent)
+        transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--color-muted) 30%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in srgb, var(--color-muted) 50%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,50 @@
+{
+    "name": "@head-stack/api",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "main": "src/main.ts",
+    "scripts": {
+        "dev": "bun --watch src/main.ts",
+        "start": "bun src/main.ts",
+        "build": "bun run type-check",
+        "type-check": "bun check --no-script",
+        "lint": "bun lint --no-script --type-aware",
+        "lint:fix": "bun lint --no-script --fix --type-aware",
+        "format": "bun fmt .",
+        "format:check": "bun fmt --check .",
+        "test": "bun --bun vitest run",
+        "test:watch": "bun --bun vitest",
+        "clean": "rm -rf dist .turbo"
+    },
+    "dependencies": {
+        "@head-stack/api-contracts": "*",
+        "@head-stack/auth": "*",
+        "@head-stack/database": "*",
+        "@nestjs/common": "catalog:api:nest",
+        "@nestjs/core": "catalog:api:nest",
+        "@nestjs/platform-express": "catalog:api:nest",
+        "@orpc/nest": "catalog:orpc",
+        "@orpc/server": "catalog:orpc",
+        "express": "catalog:api:nest",
+        "reflect-metadata": "catalog:api:nest",
+        "rxjs": "catalog:api:nest",
+        "zod": "catalog:utils"
+    },
+    "devDependencies": {
+        "@head-stack/config-eslint": "*",
+        "@n0safe-labs/config-prettier": "^1.0.0",
+        "@n0safe-labs/config-typescript": "^0.1.0",
+        "@nestjs/testing": "catalog:api:nest",
+        "@swc/core": "catalog:testing",
+        "@types/bun": "catalog:build",
+        "@types/express": "catalog:api:nest",
+        "@types/node": "catalog:build",
+        "@types/supertest": "^7.2.1",
+        "eslint": "catalog:linting",
+        "supertest": "^7.3.2",
+        "typescript": "catalog:build",
+        "unplugin-swc": "catalog:testing",
+        "vitest": "catalog:testing"
+    }
+}

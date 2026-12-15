@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+GIT_DIR=$(git rev-parse --git-dir)
+if [ -d "$GIT_DIR/rebase-merge" ] || [ -d "$GIT_DIR/rebase-apply" ] || [ -f "$GIT_DIR/MERGE_HEAD" ]; then
+    exit 0
+fi
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$STAGED" ] && exit 0
+
+FILES=$(printf '%s\n' "$STAGED" | grep -E '\.(ts|tsx|js|jsx|mjs|cjs|mts|cts)$' || true)
+if [ -n "$FILES" ]; then
+    printf '%s\n' "$FILES" | tr '\n' '\0' | xargs -0 bun lint --no-script --type-aware
+fi

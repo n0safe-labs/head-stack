@@ -1,0 +1,18 @@
+[run]
+bun = true
+
+[install]
+linker = "isolated"
+prefer = "offline"
+globalStore = true
+
+[lint]
+typeAware = true
+allowUnsupported = true
+ignorePatterns = [
+    "**/dist/**",
+    "**/.next/**",
+    "**/coverage/**",
+    "**/.expo/**",
+    "**/vendor/**",
+]

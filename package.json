@@ -1,0 +1,145 @@
+{
+    "name": "head-stack",
+    "private": true,
+    "description": "Head Stack \u2014 the N0SAFE-LABS base for new products: Bun/Turborepo, NestJS + oRPC + Better Auth + Drizzle/Postgres API, Next.js web, Expo mobile, shared plugin-ready package conventions.",
+    "workspaces": {
+        "packages": [
+            "apps/**",
+            "packages/**",
+            "infra/**",
+            "tooling/**",
+            "vendor/**",
+            "!**/dist",
+            "!**/dist/**",
+            "!**/node_modules/**"
+        ],
+        "catalogs": {
+            "build": {
+                "typescript": "^6.0.3",
+                "rimraf": "^6.1.4",
+                "@types/node": "^26.6.11",
+                "@types/bun": "^1.4.5",
+                "vite": "^8.4.2"
+            },
+            "linting": {
+                "eslint": "^10.16.0",
+                "@eslint/js": "^10.0.1",
+                "prettier": "^3.10.2"
+            },
+            "next": {
+                "next": "16.5.1",
+                "eslint-config-next": "16.5.1",
+                "next-themes": "^0.4.6"
+            },
+            "react": {
+                "react": "19.3.0",
+                "react-dom": "19.3.0",
+                "@types/react": "^19.3.3",
+                "@types/react-dom": "^19.3.0"
+            },
+            "tanstack": {
+                "@tanstack/react-query": "^5.108.7"
+            },
+            "styling": {
+                "tailwindcss": "^4.3.5",
+                "@tailwindcss/postcss": "^4.3.5",
+                "tailwind-merge": "^3.7.3",
+                "clsx": "^2.1.1",
+                "tw-animate-css": "^1.4.0",
+                "class-variance-authority": "^0.7.1"
+            },
+            "ui": {
+                "lucide-react": "^1.89.0",
+                "radix-ui": "^1.8.4",
+                "sonner": "^2.0.8"
+            },
+            "utils": {
+                "zod": "^4.6.7",
+                "date-fns": "^4.4.0",
+                "nanoid": "^6.0.2",
+                "semver": "^7.8.6",
+                "@types/semver": "^7.7.1"
+            },
+            "database": {
+                "drizzle-orm": "1.0.0-rc.5-ab785fc",
+                "drizzle-kit": "^0.31.11",
+                "pg": "^8.23.1",
+                "@types/pg": "^8.23.1"
+            },
+            "auth": {
+                "better-auth": "1.7.30",
+                "@better-auth/core": "1.7.30"
+            },
+            "orpc": {
+                "@orpc/client": "2.0.0-beta.46",
+                "@orpc/contract": "2.0.0-beta.46",
+                "@orpc/nest": "2.0.0-beta.46",
+                "@orpc/openapi": "2.0.0-beta.46",
+                "@orpc/server": "2.0.0-beta.46",
+                "@orpc/tanstack-query": "2.0.0-beta.46",
+                "@orpc/zod": "2.0.0-beta.46"
+            },
+            "api:nest": {
+                "@nestjs/common": "^12.6.3",
+                "@nestjs/core": "^12.6.3",
+                "@nestjs/platform-express": "^12.6.3",
+                "@nestjs/testing": "^12.6.3",
+                "express": "^5.3.0",
+                "reflect-metadata": "^0.2.2",
+                "rxjs": "^7.8.2",
+                "pg": "^8.23.1",
+                "@types/express": "^5.0.6"
+            },
+            "testing": {
+                "vitest": "^5.1.2",
+                "@vitest/coverage-v8": "^5.1.2",
+                "@testing-library/jest-dom": "^8.0.0",
+                "@testing-library/react": "^16.3.3",
+                "@testing-library/user-event": "^14.6.14",
+                "jsdom": "^31.0.1",
+                "@vitejs/plugin-react": "^6.3.1",
+                "unplugin-swc": "^2.0.0",
+                "@swc/core": "^1.16.30"
+            },
+            "web": {
+                "maplibre-gl": "^6.21.0"
+            }
+        }
+    },
+    "scripts": {
+        "dev": "turbo run dev --filter=@head-stack/api --filter=@head-stack/web",
+        "dev:local": "bun run dev",
+        "dev:all": "turbo run dev --filter='!@n0safe-labs/*'",
+        "dev:web": "bun run --cwd apps/web dev",
+        "dev:api": "bun run --cwd apps/api dev",
+        "dev:mobile": "bun run --cwd apps/mobile start",
+        "db:up": "docker compose -f infra/docker/compose/docker-compose.dev.yml up -d",
+        "db:down": "docker compose -f infra/docker/compose/docker-compose.dev.yml down",
+        "db:generate": "bun run --cwd packages/database db:generate",
+        "db:migrate": "bun run --cwd packages/database db:migrate",
+        "build": "turbo run build --filter='!@n0safe-labs/*'",
+        "type-check": "turbo run type-check --filter='!@n0safe-labs/*'",
+        "lint": "turbo run lint --filter='!@n0safe-labs/*'",
+        "lint:fix": "turbo run lint:fix --filter='!@n0safe-labs/*'",
+        "test": "turbo run test --filter='!@n0safe-labs/*'",
+        "format": "turbo run format --filter='!@n0safe-labs/*'",
+        "format:check": "turbo run format:check --filter='!@n0safe-labs/*'",
+        "check:base": "bun scripts/check-base.ts",
+        "check": "bun run check:base && turbo run lint test type-check --continue --filter='!@n0safe-labs/*'",
+        "init:product": "bun scripts/init-product.ts",
+        "clean": "turbo run clean && rimraf --glob './**/.turbo'"
+    },
+    "devDependencies": {
+        "@n0safe-labs/config-prettier": "^1.0.0",
+        "@n0safe-labs/config-vitest": "^1.0.0",
+        "@types/bun": "catalog:build",
+        "rimraf": "catalog:build",
+        "turbo": "^2.11.14",
+        "typescript": "catalog:build",
+        "vitest": "catalog:testing"
+    },
+    "engines": {
+        "bun": ">=1.4.3"
+    },
+    "packageManager": "bun@1.4.3"
+}

@@ -1,0 +1,16 @@
+{
+    "extends": "@n0safe-labs/config-typescript/config/nestjs.json",
+    "compilerOptions": {
+        "rootDir": "./",
+        "outDir": "./dist",
+        "noEmit": true,
+        "types": ["node", "bun"],
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "paths": {
+            "@/*": ["./src/*"]
+        }
+    },
+    "include": ["src/**/*.ts", "vitest.config.mts"],
+    "exclude": ["node_modules", "dist"]
+}
